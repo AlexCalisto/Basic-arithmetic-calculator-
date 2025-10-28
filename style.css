@@ -1,0 +1,133 @@
+:root {
+  --bg-color: #111;
+  --calc-bg: #222;
+  --display-bg: #333;
+  --button-bg: #444;
+  --button-hover: #666;
+  --text-color: #fff;
+}
+
+.light-theme {
+  --bg-color: #f0f0f0;
+  --calc-bg: #ffffff;
+  --display-bg: #e0e0e0;
+  --button-bg: #d0d0d0;
+  --button-hover: #bbb;
+  --text-color: #000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+#themeToggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--button-bg);
+  color: var(--text-color);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.3s ease;
+}
+
+#themeToggle:hover {
+  background: var(--button-hover);
+}
+
+.calculator {
+  width: 300px;
+  padding: 25px;
+  border-radius: 20px;
+  background: var(--calc-bg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.display {
+  height: 80px;
+  font-size: 1.8rem;
+  font-family: 'Orbitron';
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: var(--display-bg);
+  color: var(--text-color);
+  border: none;
+  outline: none;
+}
+
+.buttons {
+  display: grid;
+  padding-top: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 60px;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--button-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--button-hover);
+  transform: scale(1.05);
+}
+
+.clear {
+  background: #ff1d1d;
+}
+
+.clear:hover {
+  background: #e60000;
+}
+
+.equal {
+  background: #00bfff;
+  font-weight: bold;
+}
+
+.equal:hover {
+  background: #0099cc;
+  animation: wiggle 0.3s ease-in-out;
+}
+
+.operator {
+  background: #ff9800;
+}
+
+.operator:hover {
+  background: #e68900;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
